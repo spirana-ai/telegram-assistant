@@ -1,0 +1,13 @@
+# Вариант без Docker: скопировать в /etc/systemd/system/ и поправить пути
+[Unit]
+Description=Telegram personal assistant
+After=network-online.target
+
+[Service]
+WorkingDirectory=/opt/tg-assistant
+ExecStart=/opt/tg-assistant/venv/bin/python main.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
